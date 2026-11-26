@@ -16,13 +16,17 @@ ENTRY = "Sorry your colour chart is grey; I asked Procurement for cyan and they 
 # then escalates through a mundane colour request (cyan) into a
 # Procurement-vs-wellness punchline at the end — the mindfulness link
 # is the last thing a printer apology should offer, which is the joke.
+# Gate: entry must be 1-120 chars, single line; the judge wants the
+# punch at the end, so the joke lands on the final clause.
+
+MAX_CHARS = 120
 
 
 def validate() -> None:
     if not ENTRY:
         sys.exit("error: entry is empty")
-    if len(ENTRY) > 120:
-        sys.exit(f"error: entry is {len(ENTRY)} chars, over the 120 limit")
+    if len(ENTRY) > MAX_CHARS:
+        sys.exit(f"error: entry is {len(ENTRY)} chars, over the {MAX_CHARS} limit")
     if "\r" in ENTRY or "\n" in ENTRY:
         sys.exit("error: entry must be a single line (no CR/LF)")
 
